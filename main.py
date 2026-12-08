@@ -24,6 +24,9 @@ def main() -> int:
     if not LINE.strip():
         print("formula is only whitespace", file=sys.stderr)
         return 1
+    if any(ord(c) < 32 for c in LINE) or LINE != LINE.strip():
+        print("formula has control characters or surrounding whitespace", file=sys.stderr)
+        return 1
 
     out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     try:
